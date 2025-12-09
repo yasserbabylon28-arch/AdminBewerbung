@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Bewerbung | Samir Kasalla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066FF;
+            --dark-blue: #0047AB;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light-gray: #2d2d2d;
+            --text-white: #ffffff;
+            --text-gray: #cccccc;
+            --accent-cyan: #00BFFF;
+            --success-green: #00FF00;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, #001a33 100%);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--black) 0%, #003366 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 102, 255, 0.05) 0px,
+                transparent 1px,
+                transparent 2px,
+                rgba(0, 102, 255, 0.05) 3px
+            );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.6), 0 0 40px rgba(0, 191, 255, 0.4);
+        }
+
+        .hero h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+        }
+
+        .admin-badge {
+            width: 150px;
+            height: 150px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 2rem auto;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(0, 102, 255, 0.6);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 50px rgba(0, 191, 255, 0.8);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 26, 51, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            margin-bottom: 6rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .section-header .divider {
+            width: 100px;
+            height: 3px;
+            background: var(--primary-blue);
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--dark-gray);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.2);
+        }
+
+        thead {
+            background: var(--primary-blue);
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--text-gray);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .requirement-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .requirement-item {
+            background: var(--dark-gray);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .requirement-item:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .requirement-item .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .requirement-item.success .icon {
+            color: var(--success-green);
+        }
+
+        .requirement-item strong {
+            display: block;
+            color: var(--accent-cyan);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #003366 0%, var(--black) 100%);
+            border-left: 5px solid var(--primary-blue);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+            font-style: italic;
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .quote-box p {
+            color: var(--text-white);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .experience-box {
+            background: var(--dark-gray);
+            border-left: 4px solid var(--primary-blue);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .experience-box:hover {
+            background: var(--light-gray);
+            border-left-width: 8px;
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .experience-box strong {
+            color: var(--accent-cyan);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: var(--black);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--primary-blue);
+        }
+
+        footer p {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        footer strong {
+            color: var(--accent-cyan);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-blue);
+            color: var(--text-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.5);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            background: var(--accent-cyan);
+            transform: translateY(-5px);
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+            margin: 3rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .requirement-list {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-badge {
+                width: 100px;
+                height: 100px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#informationen">Informationen</a></li>
+            <li><a href="#voraussetzungen">Voraussetzungen</a></li>
+            <li><a href="#verfuegbarkeit">Verfügbarkeit</a></li>
+            <li><a href="#regelwerk">Regelwerk</a></li>
+            <li><a href="#erfahrung">Erfahrung</a></li>
+            <li><a href="#bereitschaft">Bereitschaft</a></li>
+            <li><a href="#abschlusswort">Abschlusswort</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="admin-badge">💥</div>
+            <h1>Administrator Bewerbung</h1>
+            <h2>Samir Kasalla</h2>
+            <p class="subtitle">ID: 202897</p>
+            <div class="quote-box">
+                <p><strong>Sehr geehrte Administratoren,</strong><br>
+                hiermit bewerbe ich mich als <strong>Administrator / Assistent</strong>.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="informationen">
+            <div class="section-header">
+                <h2>1. Informationen</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="info-grid">
+                <div class="card">
+                    <h3>OOC-Informationen</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kategorie</th>
+                                    <th>Information</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>OOC Name</td>
+                                    <td>Yasser</td>
+                                </tr>
+                                <tr>
+                                    <td>OOC Alter</td>
+                                    <td>17 Jahre</td>
+                                </tr>
+                                <tr>
+                                    <td>Discord</td>
+                                    <td>dschingischan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>IC-Informationen</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kategorie</th>
+                                    <th>Information</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>IC Name</td>
+                                    <td>Samir Kasalla</td>
+                                </tr>
+                                <tr>
+                                    <td>IC ID</td>
+                                    <td>202897</td>
+                                </tr>
+                                <tr>
+                                    <td>Spielerlevel</td>
+                                    <td>10+</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="voraussetzungen">
+            <div class="section-header">
+                <h2>2. Voraussetzungen</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="requirement-list">
+                <div class="requirement-item success">
+                    <div class="icon">✅</div>
+                    <strong>Spielerlevel 10+</strong>
+                    <p>Erfüllt</p>
+                </div>
+                <div class="requirement-item success">
+                    <div class="icon">✅</div>
+                    <strong>Keine Regelbrüche</strong>
+                    <p>Kein Cheating</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="verfuegbarkeit">
+            <div class="section-header">
+                <h2>3. Verfügbarkeit</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card">
+                <h3>⏰ Meine Verfügbarkeit</h3>
+                <div class="experience-box">
+                    <strong>Wochentags</strong>
+                    Grundsätzlich bin ich von 16:00 Uhr bis 22:00 Uhr aktiv und verfügbar.
+                </div>
+                <div class="experience-box">
+                    <strong>Wochenende</strong>
+                    Am Wochenende kann es vorkommen, dass ich nicht verfügbar bin, jedoch bin ich in der Regel auch hier aktiv.
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="regelwerk">
+            <div class="section-header">
+                <h2>4. Wissen im Regelwerk</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card">
+                <h3>📚 Regelwerk-Kenntnisse</h3>
+                <p>Mein Wissen zu dem Regelwerk ist bestens. Ich habe mich intensiv mit allen Regeln auseinandergesetzt und verstehe die Wichtigkeit von fairem Roleplay und korrektem Verhalten auf dem Server.</p>
+                <br>
+                <p>Durch meine lange Aktivität auf dem Server habe ich praktische Erfahrung in der Anwendung der Regeln gesammelt und kann diese auch anderen Spielern vermitteln.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="erfahrung">
+            <div class="section-header">
+                <h2>5. Erfahrung in Organisationen</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Meine Erfahrung</h3>
+                
+                <div class="experience-box">
+                    <strong>Inoffizielle Organisationen</strong>
+                    Meine Erfahrung in inoffiziellen Organisationen ist nicht vorhanden, da ich nie in einer war.
+                </div>
+
+                <div class="experience-box">
+                    <strong>Crime-Bereich</strong>
+                    Im Crime-Bereich habe ich ziemlich viel erreicht und konnte wertvolle Führungserfahrung sammeln.
+                </div>
+
+                <div class="experience-box">
+                    <strong>Grove Street Gang - Rang 11 (Vize-Leader)</strong>
+                    Ich war zweimal Vize-Leader bei Grove Street Gang und bin es aktuell auch. In dieser Position habe ich gelernt, wie man eine Organisation organisiert, Members ausbildet und Events koordiniert.
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="bereitschaft">
+            <div class="section-header">
+                <h2>6. Bereitschaft</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card">
+                <h3>💼 Meine Bereitschaft als Admin</h3>
+                
+                <div class="experience-box">
+                    <strong>RP-Leben aufgeben?</strong>
+                    Ich bin absolut bereit, mein Leben im RP aufzugeben, um als Administrator tätig zu sein. Die Verantwortung und die Aufgaben eines Admins sind mir wichtiger als mein persönliches RP.
+                </div>
+
+                <div class="experience-box">
+                    <strong>Unternehmen verkaufen?</strong>
+                    Würde ich ein Unternehmen besitzen, hätte ich es selbstverständlich verkauft. Ich bin bereit, alle notwendigen Schritte zu unternehmen, um mich voll auf die Admin-Tätigkeit zu konzentrieren.
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="abschlusswort">
+            <div class="section-header">
+                <h2>7. Abschlusswort</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card">
+                <p>Ich hoffe, meine Bewerbung konnte euch überzeugen. Ich bringe nicht nur die notwendige Erfahrung und das Regelwerk-Wissen mit, sondern auch die Motivation und Bereitschaft, dem Server als Administrator zu dienen.</p>
+                <br>
+                <p>Dennoch würde ich mich sehr über ein persönliches Gespräch freuen, in dem ich meine Motivation und Fähigkeiten noch detaillierter darstellen kann.</p>
+                <br>
+                <p>Ich stehe jederzeit für Rückfragen zur Verfügung und freue mich auf Ihre Rückmeldung.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="quote-box" style="max-width: 600px; margin: 0 auto;">
+            <p><strong>Mit freundlichen Grüßen<br>Samir Kasalla</strong></p>
+            <p style="font-style: normal; margin-top: 1rem;"><em>ID: 202897 | Discord: dschingischan</em></p>
+        </div>
+    </footer>
+
+    <div class="scroll-top" id="scrollTop">↑</div>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                const navHeight = document.querySelector('nav').offsetHeight;
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - navHeight - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--accent-cyan)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
